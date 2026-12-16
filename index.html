@@ -112,6 +112,8 @@ select.in{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
   <style>
   nav{display:flex;background:#fff;border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom));flex:none}
   nav[hidden]{display:none}
+  .navout{display:none}
+  @media (min-width:768px){nav .navout{display:flex;margin-top:auto;color:var(--muted)}nav .navout:hover{color:#C62F55}.phone.tt nav .navout{color:#B996A6}}
   nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--muted);font-size:13px;padding:4px 0;position:relative}
   nav button svg{width:25px;height:25px}
   nav button.on{color:var(--rose);font-weight:600}
@@ -124,6 +126,7 @@ select.in{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
     <button data-a="go" data-r="matches"><svg class="i"><use href="#i-heart"/></svg>התאמות<span class="badge" id="b-m" hidden></span></button>
     <button data-a="go" data-r="chats"><svg class="i"><use href="#i-chat"/></svg>צ׳אט<span class="badge" id="b-c" hidden></span></button>
     <button data-a="go" data-r="me"><svg class="i"><use href="#i-user"/></svg>פרופיל</button>
+    <button class="navout" data-a="logout" aria-label="התנתקות"><svg class="i"><use href="#i-out"/></svg>התנתקות</button>
   </nav>
 
   <style>
@@ -639,9 +642,10 @@ async function verifyCode(v){
   if(r.error){b.disabled=false;b.innerHTML='אימות והמשך '+ic('fwd');
    $('#e-otp').textContent=netErr(r.error)?'אין חיבור לשרת. בדקו את החיבור ונסו שוב':'הקוד שגוי או שפג תוקפו. בדקו את המייל האחרון, או שלחו קוד חדש';
    document.querySelectorAll('[data-o]').forEach(x=>x.value='');document.querySelector('[data-o="0"]').focus();return}
-  S.verified=mailAddr();S.vOK=true;go(S.onb?'discover':'setup');toast('המייל אומת בהצלחה');return}
+  const em=mailAddr();if(S.loggedOut&&S.verified&&S.verified!==em){const u=S.user,i=S.me.inst;S=seed();S.user=u;S.me.inst=i}
+  const back=S.loggedOut&&S.onb;S.loggedOut=false;S.verified=em;S.vOK=true;go(S.onb?'discover':'setup');toast(back?'ברוך שובך'+(S.me.n?', '+S.me.n:'')+'!':'המייל אומת בהצלחה');return}
  if(v==='000000'){$('#e-otp').textContent='הקוד שגוי, נסו שוב';return}
- S.vOK=true;go('setup')}
+ const back=S.loggedOut&&S.onb;S.loggedOut=false;S.vOK=true;go(S.onb?'discover':'setup');if(back)toast('ברוך שובך'+(S.me.n?', '+S.me.n:'')+'!')}
 const GEN_OP=['מה הקורס הכי טוב שלקחת השנה?','קפה מהעגלה או מהקפיטריה?','מה התוכניות שלך לסוף השבוע?'];
 const GEN_REP=['חחח לגמרי 😄','נשמע טוב! ספר עוד','אני בקמפוס עד ארבע היום','סגור, מתאים לי 😊','באמת? לא ידעתי 👀','חחח אתה מצחיק'];
 const H=3600e3, K='studydate-proto-v1';
@@ -723,6 +727,7 @@ R.welcome=()=>{const I=inst(S.me.inst);return `<div class="wl"><div class="wl-a"
  <h1 class="big">היכרויות שמתחילות<br><em>בקמפוס.</em></h1>
  <p class="muted" style="margin:12px 0 22px;font-size:17px">StudyDate פתוחה רק לסטודנטים וסטודנטיות מאומתים — כל מי שתפגשו כאן באמת חלק מהקהילה האקדמית.</p>
 </div></div><div class="pad wl-b">
+ ${S.loggedOut?`<div class="card" style="margin-bottom:12px;padding:14px 18px;display:flex;gap:10px;align-items:center">${ic('info')}<span>התנתקת${S.me.n?', '+esc(S.me.n):''}. כדי להתחבר שוב, הזינו את המייל האקדמי ונשלח לכם קוד.</span></div>`:''}
  <form class="card" id="f-email" novalidate>
   <label class="lbl" for="inst" style="color:var(--plum);font-weight:700;font-size:16px">מוסד לימודים</label>
   <select class="in" id="inst" data-in="inst">${INST.map(x=>`<option value="${x.id}" ${x.id===I.id?'selected':''}>${x.n}</option>`).join('')}</select>
@@ -912,7 +917,7 @@ R.chats=()=>{const cv=convos();return `
 ${newMatches().length?`<button class="btn soft" style="margin-top:18px" data-a="go" data-r="matches">${ic('heart')}${newMatches().length} התאמות חדשות מחכות לפתיח</button>`:''}</div>`};
 
 R.me=()=>{const m=S.me,I=inst(m.inst),p=pct();return `
-<div class="hdr"><div><h1>הפרופיל שלי</h1><p class="muted">כך אחרים רואים אותך</p></div><button class="circ" data-a="edit" aria-label="עריכת פרופיל">${ic('pen')}</button></div>
+<div class="hdr"><div><h1>הפרופיל שלי</h1><p class="muted">כך אחרים רואים אותך</p></div><div class="row"><button class="circ" data-a="edit" aria-label="עריכת פרופיל">${ic('pen')}</button><button class="circ" data-a="logout" aria-label="התנתקות" title="התנתקות">${ic('out')}</button></div></div>
 <div class="pad mgrid" style="padding-top:0"><div>
  <div class="mecard">${m.photos[0]?`<img src="${m.photos[0]}" alt="">`:av('me',100)}<div class="info"><h2>${esc(m.n||'אני')}${m.age?', '+esc(m.age):''} ${ver()}</h2><p class="row" style="gap:6px">${ic('inst')}${I.n}</p>${m.fac?`<p class="row" style="gap:6px">${ic('book')}${esc(m.fac)}${m.yr?' · שנה '+m.yr:''}</p>`:''}</div></div>
  ${m.int.length?`<div class="chips" style="margin-top:14px">${m.int.map(x=>{const t=INTS.find(i=>i.id===x);return `<span class="chip">${t.e} ${t.t}</span>`}).join('')}</div>`:''}
@@ -929,7 +934,8 @@ R.me=()=>{const m=S.me,I=inst(m.inst),p=pct();return `
   <div class="set"><span class="ic">${ic('mail')}</span><span style="flex:1"><b style="color:var(--plum);display:block">${S.verified?'מייל מאומת':'מייל אקדמי'}</b><span class="small muted" style="direction:ltr;display:inline-block">${esc(S.user||'daniel.cohen')}@${I.d}</span></span>${S.verified?`<span class="verified">${ic('check')}מאומת</span>`:'<span class="chip">דמו</span>'}</div>
   <button class="set" data-a="legal" data-k="terms"><span class="ic">${ic('book')}</span><b style="flex:1;color:var(--plum)">תנאי השימוש</b>${ic('chev')}</button>
   <button class="set" data-a="legal" data-k="privacy"><span class="ic">${ic('shield')}</span><b style="flex:1;color:var(--plum)">מדיניות הפרטיות</b>${ic('chev')}</button>
-  <button class="set" data-a="reset"><span class="ic" style="background:#FDE7EC;color:#C62F55">${ic('out')}</span><b style="flex:1;color:#C62F55">יציאה ואיפוס הדמו</b></button>
+  <button class="set" data-a="logout"><span class="ic">${ic('out')}</span><span style="flex:1"><b style="color:var(--plum);display:block">התנתקות</b><span class="small muted">הפרופיל נשמר. אפשר להתחבר שוב עם המייל האקדמי</span></span></button>
+  <button class="set" data-a="reset"><span class="ic" style="background:#FDE7EC;color:#C62F55">${ic('trash')}</span><span style="flex:1"><b style="color:#C62F55;display:block">איפוס הדמו</b><span class="small muted">מוחק את כל הנתונים וחוזר להרשמה</span></span></button>
  </div>
  <p class="small muted" style="text-align:center;margin-top:18px">StudyDate β · אב-טיפוס לסדנת UX · כל הפרופילים והשיחות לדוגמה</p>
 </div></div>`};
@@ -988,6 +994,7 @@ let popping=false;
 const hashFor=()=>S.route==='chat'&&cur?'chat-'+cur:S.route;
 function syncHash(){const h='#'+hashFor();if(location.hash===h)return;const st={o:S.onb?0:1};try{popping?history.replaceState(st,'',h):history.pushState(st,'',h)}catch(e){}}
 function guard(r,st){
+ if(S.loggedOut)return ['welcome','otp'].includes(r)?r:'welcome';
  if(S.onb&&(['welcome','otp','privacy'].includes(r)||(st&&st.o===1)))return 'discover';
  if(!S.onb&&S.vOK&&['welcome','otp'].includes(r))return 'setup';
  if(!S.onb&&(TABS.includes(r)||r==='chat'))return S.vOK?'setup':'welcome';
@@ -1099,7 +1106,7 @@ const A={
   <div class="mrow"><span>התשובות שלך מתאימות למה שחשוב ל${p.n}</span><b>${b}%</b></div><div class="mbar"><i style="width:${b}%"></i></div>
   <p class="small muted" style="margin-top:16px">איך מחשבים: ממוצע גיאומטרי של שני האחוזים, פחות מקדם אי-ודאות של 1 חלקי מספר השאלות המשותפות (1/${n}). שאלה ״מאוד חשובה״ שוקלת פי 50 משאלה ״קצת חשובה״.</p>
   ${nAns()<QS.length?'<button class="btn rose" style="margin-top:14px" data-a="openQ">לענות על עוד שאלות</button>':''}`)},
- demoLogin(){demoMe();S.onb=true;S.vOK=true;go('discover');toast('ברוך הבא, '+S.me.n+'!')},
+ demoLogin(){demoMe();S.onb=true;S.vOK=true;S.loggedOut=false;go('discover');toast('ברוך הבא, '+S.me.n+'!')},
  legal:d=>sheet(`<h3>${LEGAL[d.k][0]}</h3><p class="muted" style="margin:8px 0 6px;font-size:16px">${LEGAL[d.k][1]}</p><p class="small muted">טקסט לדוגמה באב-טיפוס.</p><button class="btn plum" style="margin-top:16px" data-a="closeSheet">הבנתי</button>`),
  resend(){sendCode(true)},
  skip(){if(!S.me.n.trim())S.me.n='סטודנט/ית';A.openQ({})},
@@ -1113,6 +1120,8 @@ const A={
  vis:(d,el)=>{const k=d.k;S.vis[k]=!S.vis[k];save();if(S.route==='discover')render();else{const t=el.querySelector('.toggle');t&&t.classList.toggle('on',S.vis[k]);el.setAttribute('aria-checked',S.vis[k])}if(k==='pause')toast(S.vis.pause?'הפרופיל הושהה — לא תופיעו בגילוי':'חזרת לפעילות')},
  edit:()=>go('setup'),
  reset:()=>sheet(`<h3>יציאה ואיפוס</h3><p class="muted" style="margin-bottom:16px">כל הנתונים בדמו יימחקו ותחזרו למסך ההרשמה.</p><button class="btn rose" data-a="doReset">איפוס</button><button class="btn line" style="margin-top:10px" data-a="closeSheet">ביטול</button>`),
+ logout:()=>sheet(`<h3>להתנתק מ-StudyDate?</h3><p class="muted" style="margin-bottom:16px">הפרופיל, ההתאמות והשיחות נשמרים. כדי לחזור תתחברו שוב עם המייל האקדמי וקוד אימות.</p><button class="btn rose" data-a="doLogout">${ic('out')}התנתקות</button><button class="btn line" style="margin-top:10px" data-a="closeSheet">ביטול</button>`),
+ doLogout(){if(sb)sb.auth.signOut().catch(()=>{});S.loggedOut=true;S.vOK=false;S.auth=null;cur=null;go('welcome');toast('התנתקת בהצלחה')},
  doReset(){if(sb)sb.auth.signOut().catch(()=>{});S=seed();try{localStorage.removeItem(K)}catch(e){}closeSheet();render()},
  like:(d,el)=>{const s=el.closest('.slide');if(s&&!S.liked.includes(d.id))burst(s);like(d.id)},
  star:(d,el)=>{const s=el.closest('.slide');if(s&&!S.liked.includes(d.id))burst(s);like(d.id,{star:true})},
