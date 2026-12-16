@@ -639,9 +639,9 @@ async function verifyCode(v){
   if(r.error){b.disabled=false;b.innerHTML='אימות והמשך '+ic('fwd');
    $('#e-otp').textContent=netErr(r.error)?'אין חיבור לשרת. בדקו את החיבור ונסו שוב':'הקוד שגוי או שפג תוקפו. בדקו את המייל האחרון, או שלחו קוד חדש';
    document.querySelectorAll('[data-o]').forEach(x=>x.value='');document.querySelector('[data-o="0"]').focus();return}
-  S.verified=mailAddr();go(S.onb?'discover':'setup');toast('המייל אומת בהצלחה');return}
+  S.verified=mailAddr();S.vOK=true;go(S.onb?'discover':'setup');toast('המייל אומת בהצלחה');return}
  if(v==='000000'){$('#e-otp').textContent='הקוד שגוי, נסו שוב';return}
- go('setup')}
+ S.vOK=true;go('setup')}
 const GEN_OP=['מה הקורס הכי טוב שלקחת השנה?','קפה מהעגלה או מהקפיטריה?','מה התוכניות שלך לסוף השבוע?'];
 const GEN_REP=['חחח לגמרי 😄','נשמע טוב! ספר עוד','אני בקמפוס עד ארבע היום','סגור, מתאים לי 😊','באמת? לא ידעתי 👀','חחח אתה מצחיק'];
 const H=3600e3, K='studydate-proto-v1';
@@ -763,7 +763,7 @@ R.setup=()=>{const m=S.me,p=pct(),I=inst(m.inst),edit=S.onb;
   const first=i===m.photos.length;
   return `<button class="ph ${first?'add':''} ${i===0?'main':''}" data-a="photo" data-i="${i}" aria-label="הוספת תמונה">${first?`<span style="text-align:center">${ic('plus')}<br>הוספה</span>`:ic('plus')}</button>`}).join('');
  return `
-<div class="top"><button class="circ" data-a="go" data-r="${edit?'me':'welcome'}" aria-label="חזרה">${ic('back')}</button>
+<div class="top">${edit?`<button class="circ" data-a="go" data-r="me" aria-label="חזרה">${ic('back')}</button>`:'<span style="width:46px"></span>'}
  <div style="text-align:center"><b style="font-size:20px;color:var(--plum)">${edit?'עריכת פרופיל':'הפרופיל שלי'}</b><div class="small muted">${edit?'השינויים נשמרים בלחיצה על שמירה':'שלב 2 מתוך 3'}</div></div>
  ${edit?'<span style="width:46px"></span>':'<button class="muted" style="font-weight:600;width:46px" data-a="skip">דילוג</button>'}</div>
 <div class="pad" style="padding-top:8px">
@@ -979,10 +979,28 @@ function render(){const r=S.route,split=DESK.matches&&['matches','chats','chat']
  $('#view').innerHTML=html;$('#view').scrollTop=0;
  const nav=$('#nav');nav.hidden=!(TABS.includes(r)||split);
  nav.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b.dataset.r===nr);b.setAttribute('aria-current',b.dataset.r===nr?'page':'false')});
- badges();if(r==='chat')renderMsgs();if(r==='questions'){const c=document.querySelector('.qnav .cur');c&&c.parentNode.scrollTo({left:c.offsetLeft-c.parentNode.clientWidth/2})}if(r==='discover')bindFeed();$('#app').classList.toggle('tt',r==='discover');if(r==='otp')setTimeout(()=>{const f=document.querySelector('[data-o="0"]');f&&f.focus();startResend()},50);save()}
+ badges();if(r==='chat')renderMsgs();if(r==='questions'){const c=document.querySelector('.qnav .cur');c&&c.parentNode.scrollTo({left:c.offsetLeft-c.parentNode.clientWidth/2})}if(r==='discover')bindFeed();$('#app').classList.toggle('tt',r==='discover');if(r==='otp')setTimeout(()=>{const f=document.querySelector('[data-o="0"]');f&&f.focus();startResend()},50);syncHash();save()}
 function badges(){const n=newMatches().length,u=convos().filter(id=>S.chats[id].unread).length;
  const bm=$('#b-m'),bc=$('#b-c');bm.hidden=!n;bm.textContent=n;bc.hidden=!u;bc.textContent=u}
 function go(r){closeSheet();S.route=r;render()}
+/* browser history: back/forward stay inside the app */
+let popping=false;
+const hashFor=()=>S.route==='chat'&&cur?'chat-'+cur:S.route;
+function syncHash(){const h='#'+hashFor();if(location.hash===h)return;const st={o:S.onb?0:1};try{popping?history.replaceState(st,'',h):history.pushState(st,'',h)}catch(e){}}
+function guard(r,st){
+ if(S.onb&&(['welcome','otp','privacy'].includes(r)||(st&&st.o===1)))return 'discover';
+ if(!S.onb&&S.vOK&&['welcome','otp'].includes(r))return 'setup';
+ if(!S.onb&&(TABS.includes(r)||r==='chat'))return S.vOK?'setup':'welcome';
+ return r}
+addEventListener('popstate',e=>{const h=decodeURIComponent(location.hash.slice(1));let r=h,id=null;
+ if(h.startsWith('chat-')){id=h.slice(5);r='chat'}
+ if(!R[r])r=S.onb?'discover':'welcome';
+ if(r==='chat'&&!(id&&S.chats[id]))r='matches';
+ r=guard(r,e.state);
+ closeSheet();$('#modal').classList.remove('on');
+ if(r==='chat'){cur=id;S.chats[id].unread=0}else if(r!=='chat')cur=null;
+ if(r==='questions'&&!S.qd){S.qi=S.qi||0;loadQ()}
+ S.route=r;popping=true;render();popping=false});
 
 /* countdown */
 setInterval(()=>{document.querySelectorAll('.cdv').forEach(e=>e.textContent=nextDaily())},1000);
@@ -1081,7 +1099,7 @@ const A={
   <div class="mrow"><span>התשובות שלך מתאימות למה שחשוב ל${p.n}</span><b>${b}%</b></div><div class="mbar"><i style="width:${b}%"></i></div>
   <p class="small muted" style="margin-top:16px">איך מחשבים: ממוצע גיאומטרי של שני האחוזים, פחות מקדם אי-ודאות של 1 חלקי מספר השאלות המשותפות (1/${n}). שאלה ״מאוד חשובה״ שוקלת פי 50 משאלה ״קצת חשובה״.</p>
   ${nAns()<QS.length?'<button class="btn rose" style="margin-top:14px" data-a="openQ">לענות על עוד שאלות</button>':''}`)},
- demoLogin(){demoMe();S.onb=true;go('discover');toast('ברוך הבא, '+S.me.n+'!')},
+ demoLogin(){demoMe();S.onb=true;S.vOK=true;go('discover');toast('ברוך הבא, '+S.me.n+'!')},
  legal:d=>sheet(`<h3>${LEGAL[d.k][0]}</h3><p class="muted" style="margin:8px 0 6px;font-size:16px">${LEGAL[d.k][1]}</p><p class="small muted">טקסט לדוגמה באב-טיפוס.</p><button class="btn plum" style="margin-top:16px" data-a="closeSheet">הבנתי</button>`),
  resend(){sendCode(true)},
  skip(){if(!S.me.n.trim())S.me.n='סטודנט/ית';A.openQ({})},
@@ -1195,9 +1213,10 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
  else if(f.id==='f-msg'){const i=$('#msg'),t=i.value.trim();if(!t)return;i.value='';send(cur,{t})}});
 
 if(S.route==='chat'&&!cur)S.route=S.onb?'matches':'welcome';
+S.route=guard(S.route);if(S.route==='questions'&&!S.qd){S.qi=S.qi||0;loadQ()}
 if(S.route==='questions'&&!S.qd){S.qi=S.qi||0;loadQ()}
 if(S.route==='privacy')S.route='questions',S.qi=0,loadQ();
-render();
+popping=true;render();popping=false;
 }
 </script>
 </body>
