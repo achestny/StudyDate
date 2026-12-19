@@ -530,7 +530,7 @@ nav .badge{position:static;margin-inline-start:auto;border:0}
 }
 @media (min-width:431px) and (max-width:767px){
 .phone{max-width:none}
-.narrow,.mewrap,.listwrap,.wl{max-width:620px;margin-inline:auto}
+.narrow,.wide,.mewrap,.listwrap,.wl{max-width:620px;margin-inline:auto}
 }
 @media (min-width:768px) and (max-width:1199px){
 nav{width:92px;padding:18px 8px;align-items:center}
@@ -552,6 +552,68 @@ nav .badge{position:absolute;top:2px;inset-inline-end:6px;margin:0}
 .spills{top:56px;flex-direction:row}.fsub{top:50px}.hint{display:none}.ftop{padding-top:6px}
 }
 @media (min-width:768px) and (max-height:560px){.feedw{height:calc(100% - 16px);margin-top:8px}.ttwrap .kbd{display:none}nav{gap:2px;padding-top:10px}.navlogo{margin-bottom:8px}}
+
+/* desktop: discover panel, wide setup & questions */
+.dpanel,.qside{display:none}
+.dgrid{height:100%;position:relative}
+.ttwrap .kbd{display:none!important}
+@media (min-width:1024px){.hidden-ph div{padding:0 90px 0 40px}}
+@media (min-width:1024px){
+.dgrid{display:grid;grid-template-columns:minmax(360px,460px) minmax(0,560px);gap:28px;justify-content:center;height:100%;padding:16px 28px}
+.dgrid .feedw{width:100%;height:100%;margin:0}
+.dgrid .slide .schips,.dgrid .slide .sq{display:none}
+.ttwrap .kbd{display:none!important}
+.dpanel{display:block;height:100%;overflow-y:auto;color:#F6E9EE;padding:2px 6px 24px;scrollbar-width:thin;scrollbar-color:#3F2133 transparent}
+.dp-head{display:flex;gap:16px;align-items:center;margin-bottom:4px}
+.dp-av img,.dp-av .av{width:72px!important;height:72px!important;border-radius:50%;object-fit:cover;border:3px solid var(--rose)}
+.dp-head h2{font-size:30px;font-weight:800;display:flex;gap:8px;align-items:center;color:#fff;line-height:1.15}
+.dp-head h2 .ver{background:var(--rose)}
+.dp-head p{color:#D9B9C6;font-size:15px;margin-top:2px}
+.dp-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.dp-card{background:#1E0C16;border:1px solid #33182A;border-radius:20px;padding:16px 18px;margin-top:12px}
+.dp-card h3{font-size:16px;font-weight:700;color:#fff;margin-bottom:6px}
+.dp-mut{color:#B996A6;font-size:13px}
+.dp-match{display:flex;gap:18px;align-items:center}
+.dp-match .ring{width:88px;height:88px;background:conic-gradient(var(--rose) calc(var(--p)*1%),#3A1E2D 0)}
+.dp-match .ring b{width:72px;height:72px;background:#1E0C16;color:#fff;font-size:21px}
+.dp-match .mrow{color:#E7D2DB;font-size:14px;margin-top:8px}.dp-match .mrow b{color:#fff;font-size:15px}
+.dp-match .mbar{background:#3A1E2D;height:8px;margin-top:4px}
+.dp-ans{font-size:20px;font-weight:700;color:#fff;line-height:1.4;margin:4px 0 12px}
+.dp-like{display:inline-flex;gap:8px;align-items:center;height:40px;padding:0 16px;border-radius:999px;background:#33182A;color:#fff;font-weight:600;font-size:15px}
+.dp-like svg{width:18px;height:18px}
+.dp-like.on{background:var(--rose)}.dp-like.on svg{fill:currentColor}
+.dpanel .chip{background:#33182A;color:#F3DCE5}.dpanel .chip.sh{background:var(--rose);color:#fff}
+.dp-ops{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.dp-ops button{text-align:start;background:#2A1220;border:1px solid #3F2133;border-radius:14px;padding:10px 14px;color:#F6E9EE;font-size:15px;line-height:1.4}
+.dp-ops button:hover{border-color:var(--rose)}
+.dp-acts{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:10px;margin-top:14px}
+.dp-acts .btn{height:52px;font-size:16px}
+.dp-acts .btn.line{background:#1E0C16;border-color:#3F2133;color:#F6E9EE}
+.dp-acts .btn.soft{background:#33182A;color:#fff}
+.dp-acts .btn.soft svg{fill:currentColor}
+.dp-next{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:4px}
+.dp-next button{display:flex;flex-direction:column;gap:6px;color:#E7D2DB;font-size:13px;text-align:center}
+.dp-next img,.dp-blur{width:100%;aspect-ratio:3/4;border-radius:14px;object-fit:cover;display:block;background-size:cover;background-position:center;border:2px solid transparent;transition:border-color .2s}
+.dp-next button:hover img,.dp-next button:hover .dp-blur{border-color:var(--rose)}
+.dp-kbd{display:flex;gap:8px;align-items:center;color:#8E6F7D;font-size:13px;margin-top:16px}.dp-kbd svg{width:16px;height:16px}
+.dp-empty{height:100%;display:grid;place-content:center;text-align:center;gap:10px;color:#F6E9EE;padding:20px}
+.dp-empty .w{width:84px;height:84px;border-radius:50%;background:#33182A;display:grid;place-items:center;margin:0 auto;color:var(--rose)}
+.dp-empty h2{font-size:26px;color:#fff}
+.wide{max-width:1120px;margin:0 auto}
+.sgrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:28px;align-items:start}
+.sgrid>.scol:first-child{position:sticky;top:8px}
+.sgrid>.scol>.card:first-child{margin-top:0!important}
+.qgrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.qgrid .qnav{display:none}.qgrid .qmain>.card{margin-top:0!important}
+.qside{display:block;background:#fff;border:1px solid var(--line);border-radius:24px;padding:18px;position:sticky;top:8px;max-height:calc(100vh - 150px);overflow-y:auto}
+.qside h3{font-size:18px;font-weight:800;color:var(--plum)}
+.qrow{display:flex;gap:10px;width:100%;text-align:start;padding:9px 10px;border-radius:14px;align-items:flex-start}
+.qrow:hover{background:var(--cream)}.qrow.cur{background:var(--pink)}
+.qrow .qn{width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--cream);font-size:13px;font-weight:700;color:var(--muted)}
+.qrow .qn svg{width:14px;height:14px;stroke-width:3;color:var(--rose)}
+.qrow b{display:block;font-size:14px;color:var(--plum);font-weight:600}
+.qrow small{display:block;font-size:12px;color:var(--muted)}
+}
 </style>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
@@ -771,11 +833,12 @@ R.setup=()=>{const m=S.me,p=pct(),I=inst(m.inst),edit=S.onb;
 <div class="top">${edit?`<button class="circ" data-a="go" data-r="me" aria-label="חזרה">${ic('back')}</button>`:'<span style="width:46px"></span>'}
  <div style="text-align:center"><b style="font-size:20px;color:var(--plum)">${edit?'עריכת פרופיל':'הפרופיל שלי'}</b><div class="small muted">${edit?'השינויים נשמרים בלחיצה על שמירה':'שלב 2 מתוך 3'}</div></div>
  ${edit?'<span style="width:46px"></span>':'<button class="muted" style="font-weight:600;width:46px" data-a="skip">דילוג</button>'}</div>
-<div class="pad" style="padding-top:8px">
+<div class="pad" style="padding-top:8px"><div class="sgrid"><div class="scol">
  <div class="prog"><div class="ring" style="--p:${p}"><b>${p}%</b></div>
   <div><b style="font-size:19px">${p>=100?'הפרופיל מושלם!':`כמעט שם${m.n?', '+esc(m.n):''}!`}</b><p style="color:#EFD3DD;font-size:15px">${p>=100?'הכול מוכן להתחלת היכרויות.':'פרופיל מלא מקבל עד פי 3 יותר התאמות. הוסיפו '+miss.join(' ו')+'.'}</p></div></div>
  <div class="row sp" style="margin:24px 0 10px"><h2 style="font-size:20px;color:var(--plum)">תמונות</h2><span class="small muted">${m.photos.length} מתוך 6 · מומלץ לפחות 3</span></div>
  <div class="photos">${slots}</div>
+</div><div class="scol">
  <div class="card" style="margin-top:22px">
   <div class="row sp" style="margin-bottom:16px"><h2 style="font-size:19px;color:var(--plum)">פרטים אקדמיים</h2><span class="verified">${ic('check')}סטודנט מאומת</span></div>
   <div class="grid2">
@@ -807,7 +870,7 @@ R.setup=()=>{const m=S.me,p=pct(),I=inst(m.inst),edit=S.onb;
   <textarea class="in" rows="3" data-in="a" maxlength="140" style="margin-top:10px" placeholder="התשובה שלך..." aria-label="התשובה שלך">${esc(m.a)}</textarea>
  </div>
  ${edit?'':`<h2 class="sect">מי רואה אותך</h2><div class="card" style="padding:4px 18px">${visHTML(['instOnly','blur','campus'])}</div>`}
-</div>
+</div></div></div>
 <div class="foot"><button class="btn rose" data-a="saveProfile">${edit?'שמירה':'שמירה והמשך'} ${ic('fwd')}</button></div>`};
 
 const visRows=()=>{const I=inst(S.me.inst);return [
@@ -824,6 +887,7 @@ R.questions=()=>{const i=S.qi,Q=QS[i],d=S.qd,n=nAns(),onb=S.qmode==='onb',all=d.
  <div style="text-align:center"><b style="font-size:20px;color:var(--plum)">שאלות התאמה</b><div class="small muted">${onb?'שלב 3 מתוך 3 · ':''}ענית על ${n} מתוך ${QS.length}</div></div>
  ${onb?`<button class="qdone" data-a="qFinish">${n?'סיום':'דילוג'}</button>`:`<button class="qdone" data-a="go" data-r="me">סיום</button>`}</div>
 <div class="pad" style="padding-top:6px">
+ <div class="qgrid"><div class="qmain">
  <div class="qnav" role="tablist" aria-label="מעבר בין שאלות">${QS.map((_,k)=>`<button role="tab" class="${k===i?'cur':''} ${S.me.qa[k]?'done':''}" data-a="qGo" data-i="${k}" aria-selected="${k===i}" aria-label="שאלה ${k+1}${S.me.qa[k]?', נענתה':''}">${S.me.qa[k]&&k!==i?ic('check'):k+1}</button>`).join('')}</div>
  <div class="card" style="margin-top:14px">
   <p class="small muted">שאלה ${i+1} מתוך ${QS.length}${S.me.qa[i]?' · כבר ענית, אפשר לשנות':''}</p>
@@ -838,6 +902,7 @@ R.questions=()=>{const i=S.qi,Q=QS[i],d=S.qd,n=nAns(),onb=S.qmode==='onb',all=d.
   ${all?'<p class="small muted" style="margin-top:8px">כשכל תשובה מתאימה לך, השאלה לא משפיעה על אחוז ההתאמה. כדי לבחור חשיבות, הורידו את הסימון מאחת התשובות.</p>':''}
  </div>
  <p class="small muted row" style="gap:8px;margin-top:14px;align-items:flex-start">${ic('info')}<span>אחוז ההתאמה מחושב משני הכיוונים: כמה התשובות של הצד השני מתאימות למה שחשוב לך, וכמה שלך מתאימות לו. ככל שעונים על יותר שאלות, האחוז מדויק יותר.</span></p>
+</div><aside class="qside"><h3>כל השאלות</h3><p class="small muted">ענית על ${n} מתוך ${QS.length}</p><div class="qbar" style="margin:8px 0 10px"><i style="width:${n/QS.length*100}%"></i></div>${QS.map((q,k)=>{const x=S.me.qa[k];return `<button class="qrow ${k===i?'cur':''}" data-a="qGo" data-i="${k}"><span class="qn">${x?ic('check'):k+1}</span><span><b>${q.q}</b><small>${x?q.o[x[0]]+' · '+['לא משפיע','קצת חשוב','די חשוב','מאוד חשוב'][x[2]]:'עוד לא ענית'}</small></span></button>`}).join('')}</aside></div>
 </div>
 <div class="foot"><div class="row">
  <button class="circ" style="width:52px;height:52px;border-radius:16px" data-a="qPrev" ${i===0?'disabled':''} aria-label="לשאלה הקודמת">${ic('back')}</button>
@@ -885,7 +950,7 @@ R.discover=()=>{const f=S.filt,ids=feedIds();
   ${ids.length>1?'<button class="btn rose" data-a="feedTop">חזרה להתחלה</button>':''}
   ${fchips.length?'<button class="btn" style="margin-top:10px;background:rgba(255,255,255,.14);color:#fff" data-a="clearFilt">ניקוי הסינון</button>':''}
   ${nAns()<QS.length?'<button class="btn" style="margin-top:10px;background:rgba(255,255,255,.14);color:#fff" data-a="openQ">לענות על שאלות התאמה</button>':''}</div></article>`;
- return `<div class="feedw">${top}<div class="feed" id="feed">${S.vis.pause?'':ids.map(slide).join('')}${endS}</div></div><p class="kbd small">במקלדת: חצים למעלה ולמטה לגלילה, L או לחיצה כפולה ללייק</p>`};
+ return `<div class="dgrid"><div class="feedw">${top}<div class="feed" id="feed">${S.vis.pause?'':ids.map(slide).join('')}${endS}</div></div><aside class="dpanel" id="dpanel" aria-label="פרטי הפרופיל"></aside></div><p class="kbd small">במקלדת: חצים למעלה ולמטה לגלילה, L או לחיצה כפולה ללייק</p>`};
 
 
 function listItem(id){const p=P[id],c=S.chats[id],last=c.msgs.filter(shown).pop(),r=rem(id);
@@ -977,7 +1042,7 @@ R.chat=()=>{const id=cur,p=P[id],I=inst(S.me.inst),sg=p.sg||GEN_OP;
 const TABS=['discover','matches','chats','me'];
 const DESK=matchMedia('(min-width:768px)');
 const listR=()=>['matches','chats'].includes(S.prev)?S.prev:'matches';
-const WRAP={matches:'listwrap',chats:'listwrap',questions:'narrow',otp:'narrow',setup:'narrow',privacy:'narrow',discover:'ttwrap',me:'mewrap'};
+const WRAP={matches:'listwrap',chats:'listwrap',questions:'wide',otp:'narrow',setup:'wide',privacy:'narrow',discover:'ttwrap',me:'mewrap'};
 function render(){const r=S.route,split=DESK.matches&&['matches','chats','chat'].includes(r),nr=r==='chat'?listR():r;
  let html;
  if(split)html=`<div class="split"><section class="pane-list">${R[nr]()}</section><section class="pane-chat">${r==='chat'&&cur?R.chat():`<div class="nochat"><div class="w">${ic('chat')}</div><h2>בחרו שיחה</h2><p class="muted">השיחות וההתאמות שלכם מופיעות ברשימה</p></div>`}</section></div>`;
@@ -1018,12 +1083,29 @@ function readFile(cb){const f=$('#file');f.value='';f.onchange=()=>{const file=f
 function validateProfile(){const m=S.me;let ok=true;const set=(k,msg)=>{const e=$('#e-'+k),i=$('#'+k);if(e)e.textContent=msg;if(i)i.classList.toggle('bad',!!msg);if(msg&&ok){ok=false;i&&i.focus()}};
  set('n',m.n.trim()?'':'נא למלא שם פרטי');const a=+m.age;set('age',a>=18&&a<=99?'':'גיל 18 ומעלה');set('fac',m.fac?'':'נא לבחור חוג');set('yr',m.yr?'':'נא לבחור שנה');set('g',m.g?'':'נא לבחור');set('want',m.want?'':'נא לבחור את מי רוצים להכיר');return ok}
 
+let act=null;
+function panelHTML(id){
+ if(!id||!P[id])return `<div class="dp-empty"><div class="w">${ic(S.vis.pause?'pause':'wand')}</div><h2>${S.vis.pause?'הפרופיל שלך מושהה':'ראית את כולם להיום'}</h2><p class="dp-mut">השידוך היומי הבא יגיע בעוד <b class="cdv">${nextDaily()}</b></p>${nAns()<QS.length?'<button class="btn rose" style="margin-top:8px" data-a="openQ">לענות על שאלות התאמה</button>':''}</div>`;
+ const p=P[id],I=inst(S.me.inst),m=match(id),lk=S.liked.includes(id),A2=S.me.qa,B=p.qa,n=common(A2,B);
+ const a=n?Math.round(sat(A2,B)*100):0,b=n?Math.round(sat(B,A2)*100):0,ids=feedIds(),k=ids.indexOf(id),next=ids.slice(k+1,k+5),ops=p.op||GEN_OP;
+ return `<header class="dp-head"><div class="dp-av">${p.img?`<img src="${IMG[p.img]}" alt="">`:av(id,72)}</div>
+  <div style="flex:1"><h2>${p.n}, ${p.age} ${ver()}</h2><p>${I.n} · ${p.fac} · שנה ${p.yr}</p>
+  <div class="dp-pills">${p.daily&&!lk?`<span class="pill2 d">${ic('wand')}השידוך היומי שלך</span>`:''}${p.campus?'<span class="pill2"><i></i>בקמפוס עכשיו</span>':''}${p.likes&&!p.daily?`<span class="pill2 h">${ic('heart','f')}${gx(p,'אהבה','אהב')} אותך</span>`:''}</div></div></header>
+ <section class="dp-card dp-match"><div class="ring" style="--p:${m??0}"><b>${m==null?'?':m+'%'}</b></div><div style="flex:1">${m==null?`<h3>כמה אתם מתאימים?</h3><p class="dp-mut">ענו על שאלות התאמה ונחשב את האחוז לפי מה שחשוב לשניכם.</p><button class="btn rose" style="height:42px;margin-top:10px;font-size:15px" data-a="openQ">לשאלות ההתאמה</button>`
+  :`<h3>${m}% התאמה · לפי ${n} שאלות משותפות</h3><div class="mrow"><span>${gx(p,'התשובות שלה','התשובות שלו')} מתאימות למה שחשוב לך</span><b>${a}%</b></div><div class="mbar"><i style="width:${a}%"></i></div><div class="mrow"><span>התשובות שלך מתאימות למה שחשוב ${gx(p,'לה','לו')}</span><b>${b}%</b></div><div class="mbar"><i style="width:${b}%"></i></div>`}</div></section>
+ <section class="dp-card"><small class="dp-mut">${p.q}</small><p class="dp-ans">${esc(p.a)}</p><button class="dp-like ${lk?'on':''}" data-a="likeAnswer" data-id="${id}" ${lk?'disabled':''}>${ic('heart')}${lk?'שלחת לייק':'לייק לתשובה'}</button></section>
+ <section class="dp-card"><h3>תחומי עניין</h3><div class="chips">${p.int.map(x=>{const t=INTS.find(q=>q.id===x),sh=S.me.int.includes(x);return `<span class="chip ${sh?'sh':''}">${t.e} ${t.t}${sh?' · משותף':''}</span>`}).join('')}</div></section>
+ <section class="dp-card"><h3>פתיחים מוצעים</h3><p class="dp-mut">בחרו פתיח, ערכו אותו אם תרצו, והוא יישלח יחד עם הלייק</p><div class="dp-ops">${ops.map(o=>`<button data-a="introOp" data-id="${id}">${esc(o)}</button>`).join('')}</div></section>
+ <div class="dp-acts"><button class="btn line" data-a="feedNext">דילוג ${ic('fwd')}</button><button class="btn soft" data-a="star" data-id="${id}">${ic('star')}כוכב</button><button class="btn rose" data-a="like" data-id="${id}" ${lk?'disabled':''}>${ic('heart')}${lk?'נשלח לייק':'לייק'}</button></div>
+ ${next.length?`<section class="dp-card"><h3>הבאים בתור</h3><div class="dp-next">${next.map(x=>`<button data-a="feedJump" data-id="${x}">${P[x].img?`<img src="${IMG[P[x].img]}" alt="">`:`<span class="dp-blur" style="background-image:url(${IMG[P[x].bl]})"></span>`}<span>${P[x].n}${match(x)!=null?' · '+match(x)+'%':''}</span></button>`).join('')}</div></section>`:''}
+ <p class="dp-kbd">${ic('info')}במקלדת: חצים למעלה ולמטה לגלילה, L ללייק. אפשר גם ללחוץ פעמיים על התמונה.</p>`}
+function renderPanel(){const el=$('#dpanel');if(!el)return;el.innerHTML=panelHTML(act);el.scrollTop=0}
 let fio;
 function bindFeed(){const feed=$('#feed');if(!feed)return;
  const sl=[...feed.querySelectorAll('.slide')],i=sl.findIndex(s=>s.dataset.id&&s.dataset.id===S.fid);
  if(i>0){feed.scrollTop=i*feed.clientHeight;const h=feed.querySelector('.hint');h&&h.remove()}
  fio&&fio.disconnect();
- fio=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;sl.forEach(x=>x.classList.toggle('active',x===e.target));if(e.target.dataset.id){S.fid=e.target.dataset.id;save()}})},{root:feed,threshold:.6});
+ fio=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;sl.forEach(x=>x.classList.toggle('active',x===e.target));if(e.target.dataset.id){S.fid=e.target.dataset.id;save()}act=e.target.dataset.id||null;renderPanel()})},{root:feed,threshold:.6});
  sl.forEach(s=>fio.observe(s));
  let lt=0,lx=0,ly=0;
  feed.addEventListener('pointerup',e=>{if(e.target.closest('button'))return;const now=Date.now();
@@ -1032,7 +1114,7 @@ function bindFeed(){const feed=$('#feed');if(!feed)return;
 function burst(s,x,y){const r=s.getBoundingClientRect(),b=document.createElement('span');b.className='burst';b.innerHTML=ic('heart');
  b.style.left=(x==null?r.width/2:x-r.left)+'px';b.style.top=(y==null?r.height/2:y-r.top)+'px';s.appendChild(b);setTimeout(()=>b.remove(),900)}
 function like(id,opt={}){const p=P[id];if(S.liked.includes(id)){if(!opt.quiet)toast('כבר שלחת לייק ל'+p.n);return}
- S.liked.push(id);document.querySelectorAll(`.slide[data-id="${id}"]`).forEach(s=>{const b=s.querySelector('.rb[data-a=like]');b.classList.add('on');b.setAttribute('aria-pressed','true');b.lastChild.textContent='נשלח';s.querySelector('.sqh').classList.add('on')});save();
+ S.liked.push(id);document.querySelectorAll(`.slide[data-id="${id}"]`).forEach(s=>{const b=s.querySelector('.rb[data-a=like]');b.classList.add('on');b.setAttribute('aria-pressed','true');b.lastChild.textContent='נשלח';s.querySelector('.sqh').classList.add('on')});save();if(act===id)renderPanel();
  if(p.likes)createMatch(id,opt.answer?'answer':'',opt.silent);
  else if(!opt.silent)toast(opt.star?`שלחת כוכב ל${p.n}. ${gx(p,'היא תראה','הוא יראה')} אותך ראשון`:`שלחת לייק ל${p.n}. אם ${gx(p,'היא תחזיר','הוא יחזיר')}, זו התאמה!`)}
 function createMatch(id,how,silent){S.matches[id]={at:Date.now()};S.order=[id,...S.order.filter(x=>x!==id)];
@@ -1123,10 +1205,13 @@ const A={
  logout:()=>sheet(`<h3>להתנתק מ-StudyDate?</h3><p class="muted" style="margin-bottom:16px">הפרופיל, ההתאמות והשיחות נשמרים. כדי לחזור תתחברו שוב עם המייל האקדמי וקוד אימות.</p><button class="btn rose" data-a="doLogout">${ic('out')}התנתקות</button><button class="btn line" style="margin-top:10px" data-a="closeSheet">ביטול</button>`),
  doLogout(){if(sb)sb.auth.signOut().catch(()=>{});S.loggedOut=true;S.vOK=false;S.auth=null;cur=null;go('welcome');toast('התנתקת בהצלחה')},
  doReset(){if(sb)sb.auth.signOut().catch(()=>{});S=seed();try{localStorage.removeItem(K)}catch(e){}closeSheet();render()},
- like:(d,el)=>{const s=el.closest('.slide');if(s&&!S.liked.includes(d.id))burst(s);like(d.id)},
- star:(d,el)=>{const s=el.closest('.slide');if(s&&!S.liked.includes(d.id))burst(s);like(d.id,{star:true})},
- likeAnswer:(d,el)=>{const s=el.closest('.slide');if(s&&!S.liked.includes(d.id))burst(s);like(d.id,{answer:true})},
+ like:(d,el)=>{const s=el.closest('.slide')||document.querySelector('.slide.active');if(s&&!S.liked.includes(d.id))burst(s);like(d.id)},
+ star:(d,el)=>{const s=el.closest('.slide')||document.querySelector('.slide.active');if(s&&!S.liked.includes(d.id))burst(s);like(d.id,{star:true})},
+ likeAnswer:(d,el)=>{const s=el.closest('.slide')||document.querySelector('.slide.active');if(s&&!S.liked.includes(d.id))burst(s);like(d.id,{answer:true})},
  ftab:d=>{S.ftab=d.t;S.fid=null;render()},
+ feedNext(){const f=$('#feed');f&&f.scrollBy({top:f.clientHeight,behavior:'smooth'})},
+ feedJump:d=>{const f=$('#feed'),s=f&&f.querySelector(`.slide[data-id="${d.id}"]`);if(s)f.scrollTo({top:s.offsetTop,behavior:'smooth'})},
+ introOp:(d,el)=>{A.intro(d);$('#introTx').value=el.textContent},
  feedTop(){S.fid=null;$('#feed').scrollTo({top:0,behavior:'smooth'})},
  intro:d=>{const p=P[d.id],ops=p.op||GEN_OP;sheet(`<h3>לייק עם הודעה ל${p.n}</h3><p class="muted" style="margin-bottom:12px">ההודעה תגיע ${gx(p,'אליה','אליו')} יחד עם הלייק. אפשר לבחור פתיח מוצע או לכתוב משהו משלך</p>
   <div class="chips" style="margin-bottom:10px">${ops.map(o=>`<button class="chip wrap" data-a="introPick">${esc(o)}</button>`).join('')}</div>
